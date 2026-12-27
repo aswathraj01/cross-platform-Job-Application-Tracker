@@ -1,312 +1,151 @@
 # 🚀 Cross-Platform Job Application Tracker
 
-> **AI-powered job application tracking** — built with Flutter, FastAPI, Firebase, and Gemini AI.
+> Track applications, organize your job search, and turn job descriptions into structured records.
 
-Track your job applications across mobile and web with smart AI extraction, an AI Job Coach chatbot, and automated analytics.
+![Flutter](https://img.shields.io/badge/Frontend-Flutter-02569B?logo=flutter)
+![FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688?logo=fastapi)
+![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python)
+![Firestore](https://img.shields.io/badge/Database-Firestore-FFCA28?logo=firebase)
+![Chrome](https://img.shields.io/badge/Extension-Manifest_V3-4285F4?logo=googlechrome)
 
-![Flutter](https://img.shields.io/badge/Flutter-3.32-02569B?logo=flutter)
-![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688?logo=fastapi)
-![Firebase](https://img.shields.io/badge/Firebase-Firestore-FFCA28?logo=firebase)
-![Python](https://img.shields.io/badge/Python-3.14-3776AB?logo=python)
-![Render](https://img.shields.io/badge/Backend-Render.com-46E3B7?logo=render)
-![License](https://img.shields.io/badge/License-MIT-green)
+## ✨ What it does
 
----
+- Track applications across the five stages: Not Applied, Applied, Interview, Rejected, and Offer.
+- Enter company, role, location, date, posting link, notes and required skills.
+- Extract structured details from descriptions and review them before saving.
+- View application statistics and get AI-assisted career guidance.
+- Use the Flutter web or Android client; capture details with the Chrome extension.
 
-## 🌐 Live Demo
+## 🏗️ Architecture
 
-| Service | URL |
-|---------|-----|
-| **🖥️ Web App (PWA)** | **[https://job-application-tracker-9f4d8.web.app](https://job-application-tracker-9f4d8.web.app)** |
-| **⚙️ Backend API** | **[https://job-tracker-api-i9hd.onrender.com](https://job-tracker-api-i9hd.onrender.com)** |
-| **📖 API Docs (Swagger)** | **[https://job-tracker-api-i9hd.onrender.com/docs](https://job-tracker-api-i9hd.onrender.com/docs)** |
+| Component | Responsibility |
+| --- | --- |
+| Flutter + Provider | Authentication, dashboard, job management and AI chat |
+| FastAPI | Authenticated JSON API, job CRUD and AI endpoints |
+| Firebase Auth and Firestore | Identity and user-scoped application records |
+| LLM provider | Extraction, career chat and advice (configured by environment) |
+| Chrome extension | Capture job details from a browser page |
 
-> ⚠️ **Note**: The backend runs on Render.com free tier. First request after idle may take ~30 seconds to warm up (cold start). Subsequent requests are fast.
-
-### 🔑 Test Account
-```
-Email:    testing@gmail.com
-Password: 1234567890
-```
-
----
-
-## ✨ Features
-
-### 📋 Job Tracking
-- **Full CRUD** — Create, read, update, and delete job applications
-- **Rich Fields** — Company, role, location, status, applied date, link, notes, skills
-- **Status Tracking** — Not Applied → Applied → Interview → Rejected / Offer
-- **Search & Filter** — Find jobs by company, role, or filter by status
-
-### 🤖 AI-Powered Features
-- **AI Extraction** — Paste a job description or URL, AI extracts all structured data
-- **JobBot AI Coach** — Conversational AI assistant for interview prep, resume tips, salary negotiation
-- **AI Job Analysis** — Get strategic insights about your overall job search
-- **Per-Job AI Advice** — Personalized next steps based on application status
-- **Smart Preview** — Review extracted data before saving
-
-### 📊 Analytics Dashboard
-- **Total Applications** count
-- **Status Breakdown** — Visual pie chart
-- **Interview & Offer Rates** — Track your success metrics
-- **Real-time Updates** — Pull to refresh
-
-### 🔐 Authentication
-- Email/password signup & login
-- Persistent sessions (auto-login)
-- Firebase Auth with secure token verification
-
-### 📱 Cross-Platform
-- **Web PWA** — Installable Progressive Web App, works in any browser
-- **Android** — Native Flutter app
-- **Chrome Extension** — Capture jobs directly from job listing pages
-- **Responsive** — Works on mobile and desktop viewports
-
----
-
-## 🏗 Tech Stack
-
-| Layer | Technology | Hosted On |
-|-------|-----------|-----------|
-| **Frontend** | Flutter 3.32 (Dart) | Firebase Hosting |
-| **Backend** | FastAPI (Python 3.14) | Render.com (Free) |
-| **Database** | Firebase Firestore | Google Cloud |
-| **Auth** | Firebase Authentication | Google Cloud |
-| **AI** | Google Gemini 1.5 Flash (Free) | Google AI |
-| **Scraping** | BeautifulSoup4 | Backend |
-| **State Mgmt** | Provider | — |
-
----
-
-## 📁 Project Structure
-
-```
-cross-platform-Job-Application-Tracker/
-│
-├── 📂 backend/                          # FastAPI Backend (Python)
-│   ├── app/
-│   │   ├── __init__.py
-│   │   ├── main.py                      # App entry, CORS, router registration
-│   │   ├── config.py                    # Environment config (Pydantic Settings)
-│   │   ├── 📂 models/
-│   │   │   ├── job.py                   # Job, AI Chat, AI Analyze Pydantic schemas
-│   │   │   └── user.py                  # User signup/login schemas
-│   │   ├── 📂 routers/
-│   │   │   ├── auth.py                  # POST /auth/signup, /auth/login
-│   │   │   ├── jobs.py                  # GET/POST/PUT/DELETE /jobs
-│   │   │   ├── ai.py                    # POST /ai/extract, /ai/chat, /ai/analyze, /ai/advice
-│   │   │   └── extension.py             # POST /extension/scrape, /check, /capture
-│   │   ├── 📂 services/
-│   │   │   ├── firebase_service.py      # Firebase Auth + Firestore operations
-│   │   │   ├── ai_service.py            # Gemini AI: extract, chat, analyze, advice
-│   │   │   └── scraper_service.py       # BeautifulSoup web scraping
-│   │   └── 📂 middleware/
-│   │       └── auth_middleware.py       # Firebase token verification middleware
-│   ├── serviceAccountKey.json           # Firebase Admin credentials
-│   ├── requirements.txt                 # Python dependencies
-│   ├── Dockerfile                       # Docker config (for containerized deploy)
-│   ├── .dockerignore
-│   ├── .env                             # Local environment variables
-│   └── .env.example                     # Environment variables template
-│
-├── 📂 frontend/                         # Flutter Web/Android App
-│   ├── 📂 lib/
-│   │   ├── main.dart                    # App entry, theme config, auth routing
-│   │   ├── 📂 config/
-│   │   │   └── api_config.dart          # Backend URL + endpoint constants
-│   │   ├── 📂 models/
-│   │   │   ├── job_model.dart           # JobModel, JobStatus, JobSource enums
-│   │   │   └── user_model.dart          # UserModel for auth state
-│   │   ├── 📂 services/
-│   │   │   ├── auth_service.dart        # Login/signup API calls
-│   │   │   ├── job_service.dart         # CRUD job API calls
-│   │   │   └── ai_service.dart          # AI extract/chat/analyze/advice calls
-│   │   ├── 📂 providers/
-│   │   │   ├── auth_provider.dart       # Auth state + auto-login
-│   │   │   └── job_provider.dart        # Jobs state, filters, analytics
-│   │   ├── 📂 screens/
-│   │   │   ├── login_screen.dart        # Email/password login (glassmorphism UI)
-│   │   │   ├── signup_screen.dart       # Registration screen
-│   │   │   ├── dashboard_screen.dart    # Analytics + job list + navigation
-│   │   │   ├── add_job_screen.dart      # Manual job entry form
-│   │   │   ├── job_detail_screen.dart   # Job details, status update, delete
-│   │   │   ├── ai_extract_screen.dart   # AI extraction from text/URL
-│   │   │   └── ai_chat_screen.dart      # 🆕 JobBot AI Job Coach chat interface
-│   │   └── 📂 widgets/
-│   │       ├── job_card.dart            # Job list card with status badge
-│   │       ├── analytics_chart.dart     # Pie chart for status distribution
-│   │       ├── search_filter_bar.dart   # Search + status/source filters
-│   │       ├── status_badge.dart        # Color-coded status pill widget
-│   │       └── ad_banner.dart           # Ad banner stub (web-safe)
-│   ├── 📂 web/                          # PWA configuration
-│   │   ├── index.html
-│   │   ├── manifest.json                # PWA manifest (installable)
-│   │   └── flutter_service_worker.js    # PWA service worker
-│   ├── 📂 android/                      # Android native config
-│   ├── pubspec.yaml                     # Flutter dependencies
-│   └── analysis_options.yaml
-│
-├── 📂 chrome-extension/                 # Chrome Browser Extension
-│   ├── manifest.json                    # Extension manifest (MV3)
-│   ├── 📂 background/
-│   │   └── service_worker.js            # Tab change listener, badge updates
-│   ├── 📂 content/
-│   │   └── content_script.js            # DOM extraction from job pages
-│   ├── 📂 popup/
-│   │   ├── popup.html                   # Extension popup UI
-│   │   ├── popup.css                    # Popup styles
-│   │   └── popup.js                     # Popup logic (AI scrape, capture)
-│   ├── 📂 options/
-│   │   ├── options.html                 # Settings page UI
-│   │   └── options.js                   # Settings logic (API URL, logout)
-│   └── 📂 icons/                        # Extension icons (16/48/128px)
-│
-├── render.yaml                          # Render.com deployment config
-├── firebase.json                        # Firebase Hosting config
-├── .firebaserc                          # Firebase project binding
-├── .gitignore
-└── README.md
+```text
+Flutter client / Chrome extension
+                |
+           FastAPI API
+           /         \
+  Firebase Auth     LLM provider
+  + Firestore
 ```
 
----
+## 📂 Repository layout
 
-## 📡 API Endpoints
+```text
+backend/
+  app/
+    models/           Request and response schemas
+    routers/          Auth, jobs, AI and extension endpoints
+    services/         Firebase, AI and scraping logic
+    middleware/       Bearer-token verification
+  .env.example        Environment template
+  requirements.txt
+  Dockerfile
+frontend/
+  lib/                Flutter models, providers, screens and services
+  test/               Flutter tests
+chrome-extension/     Manifest V3 extension
+render.yaml           Backend deployment configuration
+firebase.json         Web hosting configuration
+```
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| `GET` | `/` | Health check |
-| `POST` | `/api/auth/signup` | Register new user |
-| `POST` | `/api/auth/login` | Login and get token |
-| `GET` | `/api/jobs` | List all jobs (with filters) |
-| `POST` | `/api/jobs/` | Create new job |
-| `GET` | `/api/jobs/{id}` | Get job details |
-| `PUT` | `/api/jobs/{id}` | Update job |
-| `DELETE` | `/api/jobs/{id}` | Delete job |
-| `POST` | `/api/ai/extract` | 🤖 AI job extraction from text/URL |
-| `POST` | `/api/ai/chat` | 🤖 AI job coach conversation |
-| `POST` | `/api/ai/analyze` | 🤖 AI analysis of all applications |
-| `POST` | `/api/ai/advice` | 🤖 AI advice for specific job |
-| `POST` | `/api/extension/scrape` | Chrome extension — scrape + extract |
-| `POST` | `/api/extension/check` | Chrome extension — domain check |
-| `POST` | `/api/extension/capture` | Chrome extension — save job |
+## 🚀 Local development
 
-All `/jobs`, `/ai`, and `/extension` endpoints require `Authorization: Bearer <token>` header.
+### 1. Start the API
 
----
-
-## 🚀 Getting Started (Local Development)
-
-### Prerequisites
-- **Flutter** 3.x
-- **Python** 3.11+
-- **Firebase** project (already configured — credentials in repo)
-
-### 1. Backend Setup
+Use Python 3.11 (the backend Dockerfile uses that version).
 
 ```bash
 cd backend
-python -m venv venv
-venv\Scripts\activate      # Windows
-pip install -r requirements.txt
-
-# The .env file is already configured
-uvicorn app.main:app --reload --port 8000
+python -m venv .venv
+source .venv/bin/activate
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+cp .env.example .env
+# Windows PowerShell: Copy-Item .env.example .env
 ```
 
-API available at `http://localhost:8000/docs`
+Use a separate Firebase project for development. Enable email/password authentication and Firestore. Set the Firebase API key and service-account path in your own .env; keep the downloaded service-account JSON outside Git. Set the LLM provider, model and corresponding credential in .env if you plan to test AI features; verify the provider's available models and usage costs first.
 
-### 2. Frontend Setup
+```bash
+uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+Open [local API docs](http://127.0.0.1:8000/docs). The root health check tests API startup only; it does not prove Firebase or AI connectivity.
+
+### 2. Run the Flutter client
+
+Use a Flutter SDK compatible with the Dart constraint in frontend/pubspec.yaml (Dart ^3.8.1). Change ApiConfig.baseUrl in frontend/lib/config/api_config.dart to http://127.0.0.1:8000/api for local browser development.
 
 ```bash
 cd frontend
 flutter pub get
-
-# Run on Chrome (web)
 flutter run -d chrome
-
-# Or build for web
-flutter build web --release
 ```
 
-> Update `lib/config/api_config.dart` to use `http://localhost:8000/api` for local dev.
+For Android, use an accessible development API address (the emulator's host mapping or a trusted local network); do not point tests at production.
 
----
+### 3. Load the Chrome extension
 
-## ☁️ Cloud Deployment
+Open chrome://extensions, enable Developer mode, choose **Load unpacked**, and select chrome-extension/. Set the API address in extension settings. Use a dedicated test account and synthetic job content.
 
-### Backend — Render.com (Already Deployed)
-- Connected to GitHub: `aswathraj01/cross-platform-Job-Application-Tracker`
-- Root directory: `backend/`
-- Auto-deploys on push to `main`
-- Live at: `https://job-tracker-api-i9hd.onrender.com`
+## 📡 API overview
 
-### Frontend — Firebase Hosting (Already Deployed)
+All protected job, AI, and extension operations require a Firebase ID token in the Authorization: Bearer header.
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| GET | / | API health |
+| POST | /api/auth/signup | Register |
+| POST | /api/auth/login | Authenticate |
+| POST | /api/auth/refresh | Renew token |
+| GET, POST | /api/jobs | List or create |
+| GET, PUT, DELETE | /api/jobs/{id} | Read, update or delete |
+| POST | /api/ai/extract | Extract job data |
+| POST | /api/ai/chat | Career chat |
+| POST | /api/ai/analyze | Application analysis |
+| POST | /api/ai/advice | Job-specific advice |
+| POST | /api/extension/scrape | Extract browser content |
+| POST | /api/extension/check | Check existing entries |
+| POST | /api/extension/capture | Capture an application |
+
+### Partial updates
+
+For PUT /api/jobs/{id}, omit fields to leave them unchanged. Send explicit JSON null to clear a nullable field such as notes, location, or applied date. Null is ignored for required company, role, status and skills fields to preserve the existing record. Send an empty skills array to clear skills.
+
+## 🧪 Testing
+
+From backend/, in the virtual environment:
+
 ```bash
-flutter build web --release
-firebase deploy --only hosting
+python -m unittest app.services.test_job_updates -v
 ```
-- Live at: `https://job-application-tracker-9f4d8.web.app`
 
----
+The synthetic API regression tests use a mocked Firestore client; no real account, Firebase writes or LLM calls are required. They cover clearing optional fields, preserving omitted and required fields, empty values, and a missing job.
 
-## 🎨 UI Screens
+For the frontend:
 
-| Screen | Description |
-|--------|-------------|
-| **Login** | Email/password with dark glass design |
-| **Signup** | Registration with password confirmation |
-| **Dashboard** | Analytics cards, pie chart, job list, search & filter |
-| **Add Job** | Full form with status dropdown, date picker, skills chips |
-| **Job Details** | View details, update status, delete, open link |
-| **AI Extract** | Paste text or URL, preview results, confirm status |
-| **JobBot Chat** | 🆕 Conversational AI job coach with suggestions |
+```bash
+cd frontend
+flutter analyze
+flutter test
+```
 
----
+Test live authentication, actual Firestore behavior, AI responses and real devices separately in a dedicated non-production environment.
 
-## 🤖 AI Features (Gemini 1.5 Flash — Free)
+## 🔐 Privacy and deployment
 
-| Feature | Endpoint | Description |
-|---------|----------|-------------|
-| **Job Extraction** | `/api/ai/extract` | Extracts company, role, location, skills from job description |
-| **AI Job Coach** | `/api/ai/chat` | Conversational chatbot for interview prep, resume, salary tips |
-| **Application Analysis** | `/api/ai/analyze` | Insights on your overall job search strategy |
-| **Job-Specific Advice** | `/api/ai/advice` | Personalized next steps for each application |
-
----
-
-## 🔒 Security
-
-- Firebase ID token verification on all protected endpoints
-- Pydantic input validation on backend
-- Form validation on frontend
-- Jobs scoped per user (Firestore subcollections)
-- Environment variables for all secrets
-- `.gitignore` excludes `.env` and sensitive files
-
----
+- Keep environment files and service-account credentials out of Git. Never reuse shared demo passwords.
+- Use synthetic job entries and a separate development account.
+- Avoid submitting personal application contents to an AI provider unless you intend to share that information.
+- The repository includes Firebase Hosting and Render configuration. Review changes in a separate branch before merging because main may trigger backend deployment.
 
 ## 🤝 Contributing
 
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License.
-
----
-
-## 🙏 Acknowledgments
-
-- [Flutter](https://flutter.dev) — Cross-platform UI toolkit
-- [FastAPI](https://fastapi.tiangolo.com) — Modern Python web framework
-- [Firebase](https://firebase.google.com) — Backend-as-a-Service
-- [Google Gemini](https://ai.google.dev) — AI-powered extraction & coaching
-- [Render.com](https://render.com) — Free cloud hosting for the backend
-- [fl_chart](https://pub.dev/packages/fl_chart) — Beautiful charts for Flutter
+Use a separate feature branch, write focused tests, then open a pull request with the change and its test results.
