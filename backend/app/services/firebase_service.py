@@ -240,8 +240,14 @@ def update_job(user_id: str, job_id: str, job_data: dict) -> dict | None:
         return None
 
     job_data["updated_at"] = datetime.utcnow().isoformat()
-    # Remove None values
-    update_data = {k: v for k, v in job_data.items() if v is not None}
+    # Omitted fields never reach this function (the router uses exclude_unset).
+    # Explicit null clears optional fields; keep required response fields intact.
+    nullable_fields = {"location", "applied_date", "application_link", "notes", "source", "domain"}
+    update_data = {
+        key: value
+        for key, value in job_data.items()
+        if value is not None or key in nullable_fields
+    }
     doc_ref.update(update_data)
 
     updated_doc = doc_ref.get()
